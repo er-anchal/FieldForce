@@ -31,10 +31,10 @@ export default function Layout({ children }) {
             <FileText size={20} />
             <span>Activity Logs</span>
           </Link>
-          {(user?.role === 'Admin' || user?.role === 'Auditor') && (
+          {(user?.role === 'Admin' || user?.role === 'Auditor' || user?.role === 'Regional Manager' || user?.role === 'Team Leader') && (
             <Link to="/reports" className="flex items-center space-x-3 p-2 rounded-lg hover:bg-gray-100 text-gray-700">
               <BarChart2 size={20} />
-              <span>Reports</span>
+              <span>AI Reports</span>
             </Link>
           )}
         </nav>
