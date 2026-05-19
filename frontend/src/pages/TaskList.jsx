@@ -91,9 +91,9 @@ export default function TaskList() {
     <div>
       {/* ── Header + Filters ───────────────────────────────────────── */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <h1 className="text-2xl font-bold">Task Workflow Management</h1>
+        <h1 className="text-lg sm:text-xl md:text-2xl font-bold text-gray-800">Task Workflow Management</h1>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           {/* Status filter */}
           <select
             value={statusFilter}
@@ -143,17 +143,17 @@ export default function TaskList() {
 
       {/* ── Create Task Form (Admin / RM / TL) ─────────────────────── */}
       {(user?.role === 'Admin' || user?.role === 'Regional Manager' || user?.role === 'Team Leader') && (
-        <div className="bg-white p-6 rounded-xl shadow-sm border mb-6">
-          <h2 className="font-bold text-lg mb-4">Create New Task ({user.role})</h2>
+        <div className="bg-white p-4 sm:p-6 rounded-xl shadow-sm border mb-6">
+          <h2 className="font-bold text-base sm:text-lg mb-4">Create New Task ({user.role})</h2>
           <form onSubmit={handleCreateTask} className="space-y-4">
             <input required placeholder="Task Title" value={title} onChange={e => setTitle(e.target.value)}
-              className="border p-2 rounded w-full focus:ring-2 focus:ring-blue-500" />
+              className="text-sm sm:text-base border p-2 rounded w-full focus:ring-2 focus:ring-blue-500 bg-white" />
             <textarea required placeholder="Description of the task..." value={desc} onChange={e => setDesc(e.target.value)}
-              className="border p-2 rounded w-full h-24 focus:ring-2 focus:ring-blue-500" />
+              className="text-sm sm:text-base border p-2 rounded w-full h-24 focus:ring-2 focus:ring-blue-500 bg-white" />
 
             {user?.role === 'Admin' && (
               <select required value={region} onChange={e => setRegion(e.target.value)}
-                className="border p-2 rounded w-full focus:ring-2 focus:ring-blue-500">
+                className="text-sm sm:text-base border p-2 rounded w-full focus:ring-2 focus:ring-blue-500 bg-white">
                 <option value="">Select Target Region...</option>
                 {regions.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}
               </select>
@@ -161,7 +161,7 @@ export default function TaskList() {
 
             {(user?.role === 'Regional Manager' || user?.role === 'Team Leader') && (
               <select value={assigneeId} onChange={e => setAssigneeId(e.target.value)}
-                className="border p-2 rounded w-full focus:ring-2 focus:ring-blue-500">
+                className="text-sm sm:text-base border p-2 rounded w-full focus:ring-2 focus:ring-blue-500 bg-white">
                 <option value="">
                   -- Assign to {user?.role === 'Regional Manager' ? 'Team Leader' : 'Field Agent'} (Optional) --
                 </option>
@@ -170,11 +170,11 @@ export default function TaskList() {
             )}
 
             <div className="w-full border p-2 rounded bg-white flex items-center">
-              <label className="text-sm text-gray-500 mr-4 font-medium">Attach Media:</label>
-              <input type="file" onChange={e => setMedia(e.target.files[0])} className="w-full text-sm" />
+              <label className="text-xs sm:text-sm text-gray-500 mr-4 font-medium">Attach Media:</label>
+              <input type="file" onChange={e => setMedia(e.target.files[0])} className="w-full text-xs sm:text-sm" />
             </div>
 
-            <button type="submit" className="bg-blue-600 text-white px-4 py-3 rounded w-full font-medium hover:bg-blue-700">
+            <button type="submit" className="bg-blue-600 text-white px-4 py-2.5 sm:py-3 rounded w-full text-sm sm:text-base font-medium hover:bg-blue-700 transition">
               {user?.role === 'Admin' ? 'Create Task & Route to Region' : 'Create & Assign Task'}
             </button>
           </form>
@@ -188,61 +188,63 @@ export default function TaskList() {
             {showHighRiskOnly ? 'No high-risk tasks in your scope.' : 'No tasks found.'}
           </div>
         ) : (
-          <table className="w-full text-left">
-            <thead className="bg-gray-50 border-b">
-              <tr>
-                <th className="p-4">Title</th>
-                <th className="p-4">Region</th>
-                <th className="p-4">Status</th>
-                <th className="p-4">AI Risk</th>
-                <th className="p-4">Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              {visibleTasks.map(t => {
-                const isHighRisk = highRiskIds.has(t.id);
-                return (
-                  <tr key={t.id}
-                    className={`border-b transition-colors ${isHighRisk ? 'bg-red-50 hover:bg-red-100' : 'hover:bg-gray-50'}`}
-                  >
-                    <td className="p-4 font-medium">
-                      {t.title}
-                      {isHighRisk && (
-                        <span className="ml-2 inline-flex items-center gap-1 text-xs text-red-600 font-bold">
-                          <ShieldAlert size={12} /> HIGH RISK
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs sm:text-sm">
+              <thead className="bg-gray-50 border-b">
+                <tr>
+                  <th className="p-4">Title</th>
+                  <th className="p-4">Region</th>
+                  <th className="p-4">Status</th>
+                  <th className="p-4">AI Risk</th>
+                  <th className="p-4">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {visibleTasks.map(t => {
+                  const isHighRisk = highRiskIds.has(t.id);
+                  return (
+                    <tr key={t.id}
+                      className={`border-b transition-colors ${isHighRisk ? 'bg-red-50 hover:bg-red-100' : 'hover:bg-gray-50'}`}
+                    >
+                      <td className="p-4 font-medium">
+                        {t.title}
+                        {isHighRisk && (
+                          <span className="ml-2 inline-flex items-center gap-1 text-xs text-red-600 font-bold">
+                            <ShieldAlert size={12} /> HIGH RISK
+                          </span>
+                        )}
+                      </td>
+                      <td className="p-4 text-gray-500">{t.region_name || '—'}</td>
+                      <td className="p-4">
+                        <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${STATUS_STYLE[t.status] ?? 'bg-gray-100 text-gray-600'}`}>
+                          {t.status}
                         </span>
-                      )}
-                    </td>
-                    <td className="p-4 text-gray-500">{t.region_name || '—'}</td>
-                    <td className="p-4">
-                      <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${STATUS_STYLE[t.status] ?? 'bg-gray-100 text-gray-600'}`}>
-                        {t.status}
-                      </span>
-                    </td>
-                    <td className="p-4">
-                      {isHighRisk ? (
-                        <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-700 border border-red-200">
-                          HIGH
-                        </span>
-                      ) : (
-                        <span className="text-gray-300 text-xs">—</span>
-                      )}
-                    </td>
-                    <td className="p-4">
-                      <Link to={`/tasks/${t.id}`}
-                        className={`text-sm px-3 py-1 rounded transition ${
-                          isHighRisk
-                            ? 'bg-red-600 text-white hover:bg-red-700'
-                            : 'text-blue-600 underline hover:text-blue-800'
-                        }`}>
-                        View Workflow
-                      </Link>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                      </td>
+                      <td className="p-4">
+                        {isHighRisk ? (
+                          <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-700 border border-red-200">
+                            HIGH
+                          </span>
+                        ) : (
+                          <span className="text-gray-300 text-xs">—</span>
+                        )}
+                      </td>
+                      <td className="p-4">
+                        <Link to={`/tasks/${t.id}`}
+                          className={`text-sm px-3 py-1 rounded transition ${
+                            isHighRisk
+                              ? 'bg-red-600 text-white hover:bg-red-700'
+                              : 'text-blue-600 underline hover:text-blue-800'
+                          }`}>
+                          View Workflow
+                        </Link>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
     </div>

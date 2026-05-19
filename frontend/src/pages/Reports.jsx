@@ -5,10 +5,10 @@ import { useAuth } from '../context/AuthContext';
 function Section({ title, children }) {
   return (
     <div className="bg-white rounded-xl shadow-sm border mb-6">
-      <div className="p-4 border-b bg-gray-50 rounded-t-xl">
-        <h2 className="font-bold text-gray-800 text-base">{title}</h2>
+      <div className="p-3 sm:p-4 border-b bg-gray-50 rounded-t-xl">
+        <h2 className="font-bold text-gray-800 text-sm sm:text-base">{title}</h2>
       </div>
-      <div className="p-4">{children}</div>
+      <div className="p-3 sm:p-4">{children}</div>
     </div>
   );
 }
@@ -39,8 +39,8 @@ export default function Reports() {
   return (
     <div>
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-800">Analytics & SQL Reports</h1>
-        <p className="text-gray-500 text-sm mt-1">Scoped to your access level · {user?.role}</p>
+        <h1 className="text-lg sm:text-xl md:text-2xl font-bold text-gray-800">Analytics & SQL Reports</h1>
+        <p className="text-xs sm:text-sm text-gray-500 mt-1">Scoped to your access level · {user?.role}</p>
       </div>
 
       {/* Report 1: Pending Tasks by Region */}
@@ -49,7 +49,7 @@ export default function Reports() {
           <p className="text-gray-400 text-sm">No pending tasks found.</p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-sm text-left">
+            <table className="w-full text-xs sm:text-sm text-left">
               <thead className="bg-gray-50 border-b">
                 <tr>
                   <th className="p-3 font-medium text-gray-600">Region</th>
@@ -79,7 +79,7 @@ export default function Reports() {
           <p className="text-gray-400 text-sm">No completed visits with timing data yet.</p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-sm text-left">
+            <table className="w-full text-xs sm:text-sm text-left">
               <thead className="bg-gray-50 border-b">
                 <tr>
                   <th className="p-3 font-medium text-gray-600">Agent</th>
@@ -121,7 +121,7 @@ export default function Reports() {
           <p className="text-gray-400 text-sm">No assigned tasks found.</p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-sm text-left">
+            <table className="w-full text-xs sm:text-sm text-left">
               <thead className="bg-gray-50 border-b">
                 <tr>
                   <th className="p-3 font-medium text-gray-600">Regional Manager</th>
@@ -164,7 +164,7 @@ export default function Reports() {
           });
           return (
             <div className="overflow-x-auto">
-              <table className="w-full text-sm text-left">
+              <table className="w-full text-xs sm:text-sm text-left">
                 <thead className="bg-gray-50 border-b">
                   <tr>
                     <th className="p-3 font-medium text-gray-600">Region</th>
@@ -216,12 +216,12 @@ export default function Reports() {
       </Section>
 
       {/* Bonus: Visits completed last 7 days */}
-      <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-100 rounded-xl p-6 flex items-center justify-between">
+      <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-100 rounded-xl p-4 sm:p-6 flex items-center justify-between">
         <div>
-          <p className="text-sm font-medium text-blue-600 uppercase tracking-wide">Visits Completed</p>
-          <p className="text-xs text-gray-500 mt-0.5">Last 7 days (your scope)</p>
+          <p className="text-xs sm:text-sm font-medium text-blue-600 uppercase tracking-wide">Visits Completed</p>
+          <p className="text-[10px] sm:text-xs text-gray-500 mt-0.5">Last 7 days (your scope)</p>
         </div>
-        <p className="text-4xl font-bold text-blue-700">{data.visits_completed_last_7_days}</p>
+        <p className="text-2xl sm:text-3xl md:text-4xl font-bold text-blue-700">{data.visits_completed_last_7_days}</p>
       </div>
     </div>
   );

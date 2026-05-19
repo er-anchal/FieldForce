@@ -115,10 +115,10 @@ export default function TaskDetail() {
       <button onClick={() => navigate(-1)} className="mb-4 text-gray-500 hover:text-black">← Back to Tasks</button>
 
       {/* Task Header */}
-      <div className="bg-white p-6 rounded-xl border mb-6 shadow-sm">
-        <h1 className="text-2xl font-bold mb-2 text-gray-800">{task.title}</h1>
-        <p className="mb-4 text-gray-600">{task.description}</p>
-        <div className="flex flex-wrap gap-4 text-sm bg-blue-50 p-3 rounded-lg border border-blue-100">
+      <div className="bg-white p-4 sm:p-6 rounded-xl border mb-6 shadow-sm">
+        <h1 className="text-lg sm:text-xl md:text-2xl font-bold mb-2 text-gray-800">{task.title}</h1>
+        <p className="mb-4 text-xs sm:text-sm text-gray-600">{task.description}</p>
+        <div className="flex flex-wrap gap-2.5 sm:gap-4 text-xs sm:text-sm bg-blue-50 p-3 rounded-lg border border-blue-100">
           <p><strong>Region:</strong> {task.region_name}</p>
           <p><strong>Status:</strong> <span className="font-bold uppercase">{task.status}</span></p>
           <p><strong>RM:</strong> {task.rm_assigned_name || 'Unassigned'}</p>
@@ -133,27 +133,27 @@ export default function TaskDetail() {
 
           {/* ADMIN ACTIONS */}
           {user?.role === 'Admin' && (
-            <div className="bg-white p-6 rounded-xl border shadow-sm space-y-4">
-              <h2 className="font-bold text-lg border-b pb-2 text-gray-800">Admin Actions</h2>
+            <div className="bg-white p-4 sm:p-6 rounded-xl border shadow-sm space-y-4">
+              <h2 className="font-bold text-base sm:text-lg border-b pb-2 text-gray-800">Admin Actions</h2>
               {task.status === 'PENDING' && (
-                <div className="bg-gray-50 p-4 rounded-lg border space-y-3">
-                  <h3 className="font-semibold text-gray-800 text-sm">Assign to Regional Manager</h3>
-                  <select className="w-full border p-2 rounded" value={assigneeId} onChange={e => setAssigneeId(e.target.value)}>
+                <div className="bg-gray-50 p-3 sm:p-4 rounded-lg border space-y-3">
+                  <h3 className="font-semibold text-gray-800 text-xs sm:text-sm">Assign to Regional Manager</h3>
+                  <select className="w-full border p-2 rounded text-sm bg-white" value={assigneeId} onChange={e => setAssigneeId(e.target.value)}>
                     <option value="">-- Select Regional Manager --</option>
                     {users.map(u => <option key={u.id} value={u.id}>{u.username}</option>)}
                   </select>
-                  <textarea placeholder="Comments for RM..." className="w-full border p-2 rounded" value={comments} onChange={e => setComments(e.target.value)} />
-                  <input type="file" onChange={e => setMedia(e.target.files[0])} className="w-full border p-2 rounded bg-white" />
-                  <button onClick={handleAssign} className="w-full bg-blue-600 text-white p-2 rounded font-medium hover:bg-blue-700">Assign Task</button>
+                  <textarea placeholder="Comments for RM..." className="w-full border p-2 rounded text-sm bg-white" value={comments} onChange={e => setComments(e.target.value)} />
+                  <input type="file" onChange={e => setMedia(e.target.files[0])} className="w-full border p-2 rounded bg-white text-xs sm:text-sm" />
+                  <button onClick={handleAssign} className="w-full bg-blue-600 text-white p-2 rounded text-sm font-medium hover:bg-blue-700 transition">Assign Task</button>
                 </div>
               )}
-              <div className="bg-gray-50 p-4 rounded-lg border space-y-3">
-                <h3 className="font-semibold text-gray-800 text-sm">Admin Override</h3>
-                <textarea placeholder="Admin comments..." className="w-full border p-2 rounded" value={comments} onChange={e => setComments(e.target.value)} />
+              <div className="bg-gray-50 p-3 sm:p-4 rounded-lg border space-y-3">
+                <h3 className="font-semibold text-gray-800 text-xs sm:text-sm">Admin Override</h3>
+                <textarea placeholder="Admin comments..." className="w-full border p-2 rounded text-sm bg-white" value={comments} onChange={e => setComments(e.target.value)} />
                 <div className="grid grid-cols-2 gap-2">
-                  <button onClick={() => handleStatusUpdate('CLOSED')} className="bg-black text-white p-2 rounded text-sm">Mark Approved</button>
-                  <button onClick={() => handleStatusUpdate('REDO')} className="bg-red-600 text-white p-2 rounded text-sm">Send Back (REDO)</button>
-                  <button onClick={() => handleStatusUpdate('IN_PROGRESS')} className="bg-yellow-500 text-white p-2 rounded text-sm">Reopen Task</button>
+                  <button onClick={() => handleStatusUpdate('CLOSED')} className="bg-black text-white p-2 rounded text-xs sm:text-sm transition hover:bg-gray-900">Mark Approved</button>
+                  <button onClick={() => handleStatusUpdate('REDO')} className="bg-red-600 text-white p-2 rounded text-xs sm:text-sm transition hover:bg-red-700">Send Back (REDO)</button>
+                  <button onClick={() => handleStatusUpdate('IN_PROGRESS')} className="bg-yellow-500 text-white p-2 rounded text-xs sm:text-sm transition hover:bg-yellow-600">Reopen Task</button>
                 </div>
               </div>
             </div>
@@ -161,28 +161,28 @@ export default function TaskDetail() {
 
           {/* REGIONAL MANAGER ACTIONS */}
           {user?.role === 'Regional Manager' && (
-            <div className="bg-white p-6 rounded-xl border shadow-sm space-y-4">
-              <h2 className="font-bold text-lg border-b pb-2 text-gray-800">Regional Manager Actions</h2>
+            <div className="bg-white p-4 sm:p-6 rounded-xl border shadow-sm space-y-4">
+              <h2 className="font-bold text-base sm:text-lg border-b pb-2 text-gray-800">Regional Manager Actions</h2>
               {task.status !== 'COMPLETED' && task.status !== 'CLOSED' && (
-                <div className="bg-blue-50 p-4 rounded-lg border border-blue-100 space-y-3">
-                  <h3 className="font-semibold text-sm">Assign to Team Leader</h3>
-                  <select className="w-full border p-2 rounded" value={assigneeId} onChange={e => setAssigneeId(e.target.value)}>
+                <div className="bg-blue-50 p-3 sm:p-4 rounded-lg border border-blue-100 space-y-3">
+                  <h3 className="font-semibold text-xs sm:text-sm">Assign to Team Leader</h3>
+                  <select className="w-full border p-2 rounded text-sm bg-white" value={assigneeId} onChange={e => setAssigneeId(e.target.value)}>
                     <option value="">-- Select Team Leader --</option>
                     {users.map(u => <option key={u.id} value={u.id}>{u.username}</option>)}
                   </select>
-                  <textarea placeholder="Assignment Comments..." className="w-full border p-2 rounded h-16" value={comments} onChange={e => setComments(e.target.value)} />
-                  <input type="file" onChange={e => setMedia(e.target.files[0])} className="w-full border p-2 rounded bg-white text-sm" />
-                  <button onClick={handleAssign} className="w-full bg-blue-600 text-white p-2 rounded font-medium hover:bg-blue-700">Assign to Team Leader</button>
+                  <textarea placeholder="Assignment Comments..." className="w-full border p-2 rounded h-16 text-sm bg-white" value={comments} onChange={e => setComments(e.target.value)} />
+                  <input type="file" onChange={e => setMedia(e.target.files[0])} className="w-full border p-2 rounded bg-white text-xs sm:text-sm" />
+                  <button onClick={handleAssign} className="w-full bg-blue-600 text-white p-2 rounded text-sm font-medium hover:bg-blue-700 transition">Assign to Team Leader</button>
                 </div>
               )}
-              <div className="bg-gray-50 p-4 rounded-lg border space-y-3">
-                <h3 className="font-semibold text-sm">Update / Review</h3>
-                <textarea placeholder="Comments..." className="w-full border p-2 rounded h-16" value={comments} onChange={e => setComments(e.target.value)} />
+              <div className="bg-gray-50 p-3 sm:p-4 rounded-lg border space-y-3">
+                <h3 className="font-semibold text-xs sm:text-sm">Update / Review</h3>
+                <textarea placeholder="Comments..." className="w-full border p-2 rounded h-16 text-sm bg-white" value={comments} onChange={e => setComments(e.target.value)} />
                 <div className="grid grid-cols-2 gap-2">
-                  <button onClick={() => handleStatusUpdate('IN_PROGRESS')} className="bg-yellow-500 text-white p-2 rounded text-sm">Update Progress</button>
-                  <button onClick={() => handleStatusUpdate('COMPLETED')} className="bg-green-600 text-white p-2 rounded text-sm">Mark Completed</button>
-                  <button onClick={() => handleStatusUpdate('CLOSED')} className="bg-black text-white p-2 rounded text-sm">Close Task</button>
-                  <button onClick={() => handleStatusUpdate('REDO')} className="bg-red-600 text-white p-2 rounded text-sm">Redo Task</button>
+                  <button onClick={() => handleStatusUpdate('IN_PROGRESS')} className="bg-yellow-500 text-white p-2 rounded text-xs sm:text-sm transition hover:bg-yellow-600">Update Progress</button>
+                  <button onClick={() => handleStatusUpdate('COMPLETED')} className="bg-green-600 text-white p-2 rounded text-xs sm:text-sm transition hover:bg-green-700">Mark Completed</button>
+                  <button onClick={() => handleStatusUpdate('CLOSED')} className="bg-black text-white p-2 rounded text-xs sm:text-sm transition hover:bg-gray-900">Close Task</button>
+                  <button onClick={() => handleStatusUpdate('REDO')} className="bg-red-600 text-white p-2 rounded text-xs sm:text-sm transition hover:bg-red-700">Redo Task</button>
                 </div>
               </div>
             </div>
@@ -190,26 +190,26 @@ export default function TaskDetail() {
 
           {/* TEAM LEADER ACTIONS */}
           {user?.role === 'Team Leader' && (
-            <div className="bg-white p-6 rounded-xl border shadow-sm space-y-4">
-              <h2 className="font-bold text-lg border-b pb-2 text-gray-800">Team Leader Actions</h2>
+            <div className="bg-white p-4 sm:p-6 rounded-xl border shadow-sm space-y-4">
+              <h2 className="font-bold text-base sm:text-lg border-b pb-2 text-gray-800">Team Leader Actions</h2>
               {task.status !== 'COMPLETED' && task.status !== 'CLOSED' && (
-                <div className="bg-blue-50 p-4 rounded-lg border border-blue-100 space-y-3">
-                  <h3 className="font-semibold text-sm">Assign to Field Agent</h3>
-                  <select className="w-full border p-2 rounded" value={assigneeId} onChange={e => setAssigneeId(e.target.value)}>
+                <div className="bg-blue-50 p-3 sm:p-4 rounded-lg border border-blue-100 space-y-3">
+                  <h3 className="font-semibold text-xs sm:text-sm">Assign to Field Agent</h3>
+                  <select className="w-full border p-2 rounded text-sm bg-white" value={assigneeId} onChange={e => setAssigneeId(e.target.value)}>
                     <option value="">-- Select Field Agent --</option>
                     {users.map(u => <option key={u.id} value={u.id}>{u.username}</option>)}
                   </select>
-                  <textarea placeholder="Assignment Comments..." className="w-full border p-2 rounded h-16" value={comments} onChange={e => setComments(e.target.value)} />
-                  <input type="file" onChange={e => setMedia(e.target.files[0])} className="w-full border p-2 rounded bg-white text-sm" />
-                  <button onClick={handleAssign} className="w-full bg-blue-600 text-white p-2 rounded font-medium hover:bg-blue-700">Assign to Field Agent</button>
+                  <textarea placeholder="Assignment Comments..." className="w-full border p-2 rounded h-16 text-sm bg-white" value={comments} onChange={e => setComments(e.target.value)} />
+                  <input type="file" onChange={e => setMedia(e.target.files[0])} className="w-full border p-2 rounded bg-white text-xs sm:text-sm" />
+                  <button onClick={handleAssign} className="w-full bg-blue-600 text-white p-2 rounded text-sm font-medium hover:bg-blue-700 transition">Assign to Field Agent</button>
                 </div>
               )}
-              <div className="bg-gray-50 p-4 rounded-lg border space-y-3">
-                <h3 className="font-semibold text-sm">Monitor &amp; Update</h3>
-                <textarea placeholder="Feedback..." className="w-full border p-2 rounded h-16" value={comments} onChange={e => setComments(e.target.value)} />
+              <div className="bg-gray-50 p-3 sm:p-4 rounded-lg border space-y-3">
+                <h3 className="font-semibold text-xs sm:text-sm">Monitor &amp; Update</h3>
+                <textarea placeholder="Feedback..." className="w-full border p-2 rounded h-16 text-sm bg-white" value={comments} onChange={e => setComments(e.target.value)} />
                 <div className="grid grid-cols-2 gap-2">
-                  <button onClick={() => handleStatusUpdate('IN_PROGRESS')} className="bg-yellow-500 text-white p-2 rounded text-sm">Mark In Progress</button>
-                  <button onClick={() => handleStatusUpdate('REDO')} className="bg-red-600 text-white p-2 rounded text-sm col-span-2">Send Back (REDO)</button>
+                  <button onClick={() => handleStatusUpdate('IN_PROGRESS')} className="bg-yellow-500 text-white p-2 rounded text-xs sm:text-sm transition hover:bg-yellow-600">Mark In Progress</button>
+                  <button onClick={() => handleStatusUpdate('REDO')} className="bg-red-600 text-white p-2 rounded text-xs sm:text-sm col-span-2 transition hover:bg-red-700">Send Back (REDO)</button>
                 </div>
               </div>
             </div>
@@ -217,8 +217,8 @@ export default function TaskDetail() {
 
           {/* ===== FIELD AGENT — VISIT SECTION ===== */}
           {isAgent && (
-            <div className="bg-white p-6 rounded-xl border shadow-sm space-y-4">
-              <h2 className="font-bold text-lg border-b pb-2 text-gray-800">Visit Management</h2>
+            <div className="bg-white p-4 sm:p-6 rounded-xl border shadow-sm space-y-4">
+              <h2 className="font-bold text-base sm:text-lg border-b pb-2 text-gray-800">Visit Management</h2>
 
               {visitMsg && (
                 <p className={`text-sm p-3 rounded-lg border font-medium ${visitMsg.startsWith('✅') ? 'bg-green-50 border-green-200 text-green-700' : 'bg-red-50 border-red-200 text-red-700'}`}>
@@ -314,8 +314,8 @@ export default function TaskDetail() {
 
           {/* ===== AI ANALYSIS PANEL — shown to ALL roles if visit is completed ===== */}
           {visit && visit.completed_at && visit.risk_flag && (
-            <div className="bg-white p-6 rounded-xl border shadow-sm space-y-4">
-              <h2 className="font-bold text-lg border-b pb-2 text-gray-800">🤖 AI Visit Analysis</h2>
+            <div className="bg-white p-4 sm:p-6 rounded-xl border shadow-sm space-y-4">
+              <h2 className="font-bold text-base sm:text-lg border-b pb-2 text-gray-800">🤖 AI Visit Analysis</h2>
               <p className="text-xs text-gray-400">Powered by the Field Intelligence Engine (mocked)</p>
 
               {/* Risk Badge */}
@@ -351,8 +351,8 @@ export default function TaskDetail() {
         </div>
 
         {/* ===== RIGHT COLUMN: Workflow Logs + Media ===== */}
-        <div className="bg-white p-6 rounded-xl border shadow-sm flex flex-col" style={{ minHeight: '500px' }}>
-          <h2 className="font-bold text-lg mb-4 border-b pb-2 text-gray-800">Complete Workflow Logs</h2>
+        <div className="bg-white p-4 sm:p-6 rounded-xl border shadow-sm flex flex-col" style={{ minHeight: '500px' }}>
+          <h2 className="font-bold text-base sm:text-lg mb-4 border-b pb-2 text-gray-800">Complete Workflow Logs</h2>
           <div className="flex-1 overflow-y-auto space-y-4 pr-2">
             {task.history.map(h => (
               <div key={h.id} className="text-sm p-3 bg-gray-50 rounded-lg border shadow-sm">

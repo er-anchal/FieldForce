@@ -49,11 +49,11 @@ export default function Users() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold mb-6 text-gray-800">Global User Management</h1>
+      <h1 className="text-lg sm:text-xl md:text-2xl font-bold mb-6 text-gray-800">Global User Management</h1>
 
       {editUser && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white p-6 rounded-xl shadow-lg w-96">
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white p-6 rounded-xl shadow-lg w-full max-w-md">
             <h2 className="text-xl font-bold mb-4">Edit {editUser.username}</h2>
             <form onSubmit={handleUpdateUser} className="space-y-4">
               <div>
@@ -85,26 +85,26 @@ export default function Users() {
       )}
 
       {Object.entries(groupedUsers).map(([regionName, rolesData]) => (
-        <div key={regionName} className="mb-8 border rounded-xl p-4 bg-white shadow-sm">
-          <h2 className="text-xl font-bold text-blue-800 mb-4 border-b pb-2">{regionName} Region</h2>
+        <div key={regionName} className="mb-6 sm:mb-8 border rounded-xl p-3 sm:p-4 bg-white shadow-sm">
+          <h2 className="text-lg sm:text-xl font-bold text-blue-800 mb-4 border-b pb-2">{regionName} Region</h2>
           {Object.entries(rolesData).map(([roleName, usersList]) => (
-            <div key={roleName} className="mb-4 ml-4">
-              <h3 className="font-semibold text-gray-700 mb-2">{roleName}s</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {usersList.length === 0 ? <p className="text-sm text-gray-400">No {roleName}s in {regionName}</p> : 
+            <div key={roleName} className="mb-4 ml-2 sm:ml-4">
+              <h3 className="font-semibold text-sm sm:text-base text-gray-700 mb-2">{roleName}s</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+                {usersList.length === 0 ? <p className="text-xs sm:text-sm text-gray-400">No {roleName}s in {regionName}</p> : 
                   usersList.map(u => (
-                    <div key={u.id} className="p-4 border rounded-lg flex justify-between items-center bg-gray-50 shadow-sm">
-                      <div>
-                        <p className="font-bold text-gray-800">{u.username} <span className="text-xs font-normal text-gray-500">({u.email})</span></p>
+                    <div key={u.id} className="p-3 sm:p-4 border rounded-lg flex justify-between items-center bg-gray-50 shadow-sm gap-2">
+                      <div className="min-w-0">
+                        <p className="font-bold text-sm sm:text-base text-gray-800 truncate">{u.username} <span className="text-xs font-normal text-gray-500">({u.email})</span></p>
                         <p className="text-xs mt-1">
-                          <span className={`px-2 py-0.5 rounded-full text-white ${u.is_active ? 'bg-green-500' : 'bg-red-500'}`}>
+                          <span className={`px-2 py-0.5 rounded-full text-white text-[10px] sm:text-xs font-medium ${u.is_active ? 'bg-green-500' : 'bg-red-500'}`}>
                             {u.is_active ? 'Active' : 'Inactive'}
                           </span>
                         </p>
                       </div>
-                      <div className="flex gap-2">
-                        <button onClick={() => setEditUser(u)} className="text-sm px-3 py-1 bg-blue-100 text-blue-700 rounded hover:bg-blue-200">Edit</button>
-                        <button onClick={() => handleDeleteUser(u.id)} className="text-sm px-3 py-1 bg-red-100 text-red-700 rounded hover:bg-red-200">Delete</button>
+                      <div className="flex gap-1.5 sm:gap-2 shrink-0">
+                        <button onClick={() => setEditUser(u)} className="text-xs sm:text-sm px-2.5 sm:px-3 py-1 bg-blue-100 text-blue-700 rounded hover:bg-blue-200 transition">Edit</button>
+                        <button onClick={() => handleDeleteUser(u.id)} className="text-xs sm:text-sm px-2.5 sm:px-3 py-1 bg-red-100 text-red-700 rounded hover:bg-red-200 transition">Delete</button>
                       </div>
                     </div>
                   ))

@@ -16,9 +16,9 @@ export default function Logs() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold mb-6 text-gray-800">Complete Workflow Logs</h1>
-      <div className="bg-white rounded-xl shadow-sm border overflow-hidden">
-        <table className="w-full text-left text-sm">
+      <h1 className="text-lg sm:text-xl md:text-2xl font-bold mb-6 text-gray-800">Complete Workflow Logs</h1>
+      <div className="bg-white rounded-xl shadow-sm border overflow-x-auto">
+        <table className="w-full text-left text-xs sm:text-sm">
           <thead className="bg-gray-50 border-b">
             <tr>
               <th className="p-4 font-medium text-gray-600">Timestamp</th>
